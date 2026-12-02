@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order — Tip Top Shoes</title>
+<link rel="icon" href="../images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="order">
+<div id="site-header"></div>
+<main>
+<div class="wrap page-title">
+  <h1>Place your order</h1>
+  <p class="lead">Fill in your details. We will call to confirm before sending your shoes.</p>
+</div>
+<div class="wrap" id="order-area" style="padding-bottom:30px">
+  <form id="order-form" class="order-layout" novalidate>
+    <div class="panel">
+      <div class="form-grid">
+        <div class="field full"><label for="o-product">Shoe</label><select id="o-product"></select></div>
+        <div class="field"><label for="o-size">Size</label><select id="o-size"></select></div>
+        <div class="field"><label for="o-qty">Pairs</label><select id="o-qty"></select></div>
+        <div class="field"><label for="o-name">Full name</label><input id="o-name" autocomplete="name" required></div>
+        <div class="field"><label for="o-phone">Phone number</label><input id="o-phone" type="tel" autocomplete="tel" required></div>
+        <div class="field full">
+          <label for="o-addr">Delivery address</label>
+          <textarea id="o-addr" autocomplete="street-address" placeholder="House no., building, street, area" required></textarea>
+        </div>
+        <div class="field"><label for="o-city">City</label><input id="o-city" autocomplete="address-level2" placeholder="City" required></div>
+        <div class="field"><label for="o-state">State</label><input id="o-state" autocomplete="address-level1" placeholder="State" required></div>
+        <div class="field"><label for="o-pincode">Pincode</label><input id="o-pincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit pincode" required></div>
+        <div class="field full">
+          <label>How will you pay?</label>
+          <div class="pay-opts">
+            <label class="pay-opt"><input type="radio" name="pay" value="online" checked><span><strong>Online</strong><small>Pay by UPI or card before delivery</small></span></label>
+            <label class="pay-opt"><input type="radio" name="pay" value="cod"><span><strong>Cash on delivery</strong><small>Pay cash when the shoes arrive</small></span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;gap:16px">
+      <div class="panel">
+        <h3 style="margin-bottom:12px">Your order</h3>
+        <div class="summary" id="sum"></div>
+        <div id="upi-box" class="notice info" style="margin-top:14px">Pay <strong id="upi-amt"></strong> to UPI ID <strong id="upi-id"></strong> after you place the order and send us the screenshot with your order number.</div>
+        <div id="o-err" style="margin-top:14px"></div>
+        <button class="btn btn-primary" type="submit" style="width:100%;margin-top:16px">Place order</button>
+      </div>
+    </div>
+  </form>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/app.js"></script>
+</body>
+</html>

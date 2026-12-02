@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner dashboard — Tip Top Shoes</title>
+  <link rel="icon" href="../images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Manrope:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body data-page="admin">
+  <div id="site-header"></div>
+  <main>
+    <div class="wrap page-title">
+      <h1>Owner dashboard</h1>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b id="st-total">0</b><span>Total orders</span></div>
+        <div class="stat"><b id="st-pend">0</b><span>Waiting for delivery</span></div>
+        <div class="stat"><b id="st-done">0</b><span>Delivered</span></div>
+        <div class="stat"><b id="st-sales">0</b><span>Total order value</span></div>
+      </div>
+
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-p="p-orders">Orders <span class="dot" id="dot" hidden></span></button>
+        <button class="tab" data-p="p-add">Add new shoe</button>
+        <button class="tab" data-p="p-stock">My shoes &amp; stock</button>
+      </div>
+
+      <section class="pane on" id="p-orders">
+        <div class="toolbar">
+          <label for="ofilter" class="lbl">Show</label>
+          <select id="ofilter" class="search" style="flex:none;min-width:220px">
+            <option value="all">All orders</option>
+            <option value="pending">Pending</option>
+            <option value="delivered">Delivered</option>
+            <option value="cod">Cash on delivery</option>
+            <option value="online">Online payment</option>
+          </select>
+        </div>
+        <div class="orders" id="orders"></div>
+      </section>
+
+      <section class="pane" id="p-add">
+        <form class="panel" id="add-form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="f-name">Shoe name</label><input id="f-name" required></div>
+            <div class="field"><label for="f-brand">Brand</label><input id="f-brand" placeholder="Tip Top"></div>
+            <div class="field"><label for="cat">Category</label><select id="cat"></select></div>
+            <div class="field"><label for="f-price">Your price</label><input id="f-price" type="number" min="1"
+                required></div>
+            <div class="field full"><label for="f-desc">Details</label><textarea id="f-desc"
+                placeholder="Material, comfort, who it is for…"></textarea></div>
+            <div class="field full"><label for="f-main">Main photo (required)</label><input id="f-main" type="file"
+                accept="image/*">
+              <div class="previews" id="prev-main"></div>
+            </div>
+            <div class="field full"><label for="f-angles">Extra angle photos for 360° view (optional, up to 8)</label>
+              <input id="f-angles" type="file" accept="image/*" multiple>
+              <small>Take 4 to 8 photos while walking around the shoe in order (side, front, other side, back). Select
+                them in that order.</small>
+              <div class="previews" id="prev-angles"></div>
+            </div>
+            <div class="field full"><label>Pairs in stock for each size (UK)</label>
+              <div class="size-grid" id="size-inputs"></div>
+            </div>
+          </div>
+          <div id="add-err" style="margin-top:14px"></div>
+          <button class="btn btn-primary" type="submit" style="margin-top:18px">Add shoe to shop</button>
+        </form>
+      </section>
+
+      <section class="pane" id="p-stock">
+        <div class="alerts" id="alerts"></div>
+        <div id="stock"></div>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="../js/app.js"></script>
+</body>
+
+</html>
